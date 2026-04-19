@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --neon: #39FF14;
+  --neon-dim: #1a7a09;
+  --neon-glow: rgba(57, 255, 20, 0.4);
+  --neon-glow-strong: rgba(57, 255, 20, 0.7);
+  --black: #000000;
+  --dark: #050505;
+  --dark2: #0a0a0a;
+  --dark3: #111111;
+  --card: #0d0d0d;
+  --border: rgba(57, 255, 20, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  /* Previene zoom accidental en inputs iOS */
+  font-size: 16px;
+}
+
+body {
+  background: #000000;
+  font-family: 'Rajdhani', sans-serif;
+  color: #ffffff;
+  overflow-x: hidden;
+  /* Mejor scroll en iOS */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #39FF14; border-radius: 2px; }
+
+/* Neon glow utilities */
+.neon-text {
+  color: #39FF14;
+  text-shadow: 0 0 8px rgba(57,255,20,0.9), 0 0 20px rgba(57,255,20,0.5), 0 0 40px rgba(57,255,20,0.3);
+}
+
+.neon-text-sm {
+  color: #39FF14;
+  text-shadow: 0 0 6px rgba(57,255,20,0.8), 0 0 12px rgba(57,255,20,0.4);
+}
+
+.neon-border {
+  border: 1px solid rgba(57, 255, 20, 0.4);
+  box-shadow: 0 0 8px rgba(57,255,20,0.15), inset 0 0 8px rgba(57,255,20,0.05);
+}
+
+/* Botones con área táctil mínima de 44px */
+.neon-btn {
+  background: #39FF14;
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 15px rgba(57,255,20,0.6), 0 0 30px rgba(57,255,20,0.3);
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.neon-btn:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.neon-btn-outline {
+  background: transparent;
+  color: #39FF14;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid #39FF14;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 10px rgba(57,255,20,0.3);
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.neon-btn-outline:active {
+  background: rgba(57,255,20,0.1);
+  opacity: 0.85;
+}
+
+/* Field */
+.field-bg {
+  background: 
+    linear-gradient(180deg, 
+      #1a4a1a 0%, #1e5a1e 8.33%, #1a4a1a 8.33%,
+      #1a4a1a 16.66%, #1e5a1e 16.66%, #1a4a1a 25%,
+      #1a4a1a 33.33%, #1e5a1e 33.33%, #1a4a1a 41.66%,
+      #1a4a1a 50%, #1e5a1e 50%, #1a4a1a 58.33%,
+      #1a4a1a 66.66%, #1e5a1e 66.66%, #1a4a1a 75%,
+      #1a4a1a 83.33%, #1e5a1e 83.33%, #1a4a1a 91.66%,
+      #1a4a1a 100%
+    );
+}
+
+/* Player token — touch-action none para DnD */
+.player-token {
+  cursor: grab;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.player-token:active {
+  cursor: grabbing;
+}
+
+.player-token.team-green {
+  filter: drop-shadow(0 0 8px rgba(57,255,20,0.8));
+}
+
+.player-token.team-white {
+  filter: drop-shadow(0 0 8px rgba(200,200,255,0.8));
+}
+
+/* Ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-animate {
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+/* Rating star */
+.star-filled { color: #39FF14; filter: drop-shadow(0 0 4px rgba(57,255,20,0.8)); }
+.star-empty { color: #2a2a2a; }
+
+/* Font helpers */
+.font-orbitron { font-family: 'Orbitron', sans-serif; }
+.font-mono-tech { font-family: 'Share Tech Mono', monospace; }
+.font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+
+/* Inputs — font-size mínimo 16px para no hacer zoom en iOS */
+.neon-input {
+  background: rgba(57,255,20,0.03);
+  border: 1px solid rgba(57,255,20,0.2);
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.neon-input:focus {
+  border-color: #39FF14;
+  box-shadow: 0 0 12px rgba(57,255,20,0.3);
+}
+
+.neon-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+/* Position badges */
+.pos-gk { background: rgba(255, 140, 0, 0.15); color: #ff8c00; border-color: rgba(255,140,0,0.4); }
+.pos-def { background: rgba(0, 100, 255, 0.15); color: #4499ff; border-color: rgba(0,100,255,0.4); }
+.pos-mid { background: rgba(57,255,20, 0.1); color: #39FF14; border-color: rgba(57,255,20,0.4); }
+.pos-fwd { background: rgba(255, 50, 50, 0.15); color: #ff4444; border-color: rgba(255,50,50,0.4); }
+
+/* Pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* Bottom safe area para notch */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Drag overlay */
+.drag-overlay {
+  opacity: 0.9;
+  transform: scale(1.1);
+  z-index: 9999;
+}
